@@ -1,0 +1,163 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "CodeDocTraceabilityAuditReport",
+  "description": "Structured audit report schema enforcing code-to-documentation traceability per CS260 specifications.",
+  "type": "object",
+  "properties": {
+    "audit_metadata": {
+      "type": "object",
+      "properties": {
+        "commit_id": {
+          "type": "string",
+          "description": "The target commit SHA or identifier analyzed during this audit run."
+        },
+        "analyzed_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO 8601 timestamp of the audit run."
+        },
+        "code_repo": {
+          "type": "string",
+          "description": "Repository identifier or path for CODE_REPO_DIR."
+        },
+        "docs_repo": {
+          "type": "string",
+          "description": "Repository identifier or path for DOCS_REPO_DIR."
+        },
+        "summary": {
+          "type": "object",
+          "properties": {
+            "total_candidates_inspected": { "type": "integer", "minimum": 0 },
+            "verified_inconsistencies": { "type": "integer", "minimum": 0 },
+            "rejected_or_insufficient_evidence": { "type": "integer", "minimum": 0 }
+          },
+          "required": [
+            "total_candidates_inspected",
+            "verified_inconsistencies",
+            "rejected_or_insufficient_evidence"
+          ]
+        }
+      },
+      "required": ["commit_id", "code_repo", "docs_repo", "summary"],
+      "additionalProperties": false
+    },
+    "findings": {
+      "type": "array",
+      "description": "List of confirmed, evidence-backed documentation inconsistencies.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "finding_id": {
+            "type": "string",
+            "pattern": "^AUDIT-\\d{3,}$",
+            "description": "Unique identifier for the finding (e.g., AUDIT-001)."
+          },
+          "finding_type": {
+            "type": "string",
+            "enum": [
+              "Change-Induced Inconsistency",
+              "Pre-Existing Inconsistency"
+            ],
+            "description": "Distinguishes changes introduced by this commit from pre-existing documentation drift."
+          },
+          "commit_id": {
+            "type": "string",
+            "description": "Commit associated with the change. If pre-existing, indicates 'N/A (Pre-existing)'."
+          },
+          "changed_file": {
+            "type": "string",
+            "description": "Relative path to the source-code file containing the relevant modification in CODE_REPO_DIR."
+          },
+          "code_reference": {
+            "type": "string",
+            "description": "Relevant class, method, function, or line range in the current implementation (e.g., SessionManager.connect():L42-L58)."
+          },
+          "implemented_behavior": {
+            "type": "string",
+            "description": "Actual behavior established by inspecting current implementation logic. Never based solely on comments or commit messages."
+          },
+          "documentation_reference": {
+            "type": "object",
+            "properties": {
+              "file": {
+                "type": "string",
+                "description": "Relative path to the documentation file in DOCS_REPO_DIR."
+              },
+              "section": {
+                "type": "string",
+                "description": "Section heading or anchor describing the behavior."
+              },
+              "line_range": {
+                "type": "string",
+                "description": "Line numbers or range in the documentation file (e.g., L84-L92)."
+              }
+            },
+            "required": ["file", "section"],
+            "additionalProperties": false
+          },
+          "inconsistency": {
+            "type": "string",
+            "description": "Detailed explanation of the discrepancy between actual implementation and documented claims."
+          },
+          "suggested_correction": {
+            "type": "string",
+            "description": "Proposed documentation modification, textual replacement, or markdown patch."
+          },
+          "supporting_evidence": {
+            "type": "object",
+            "properties": {
+              "code_excerpt": {
+                "type": "string",
+                "description": "Verbatim code excerpt demonstrating actual behavior, with file and line coordinates."
+              },
+              "documentation_excerpt": {
+                "type": "string",
+                "description": "Verbatim excerpt from the public documentation demonstrating the obsolete claim."
+              }
+            },
+            "required": ["code_excerpt", "documentation_excerpt"],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "finding_id",
+          "finding_type",
+          "commit_id",
+          "changed_file",
+          "code_reference",
+          "implemented_behavior",
+          "documentation_reference",
+          "inconsistency",
+          "suggested_correction",
+          "supporting_evidence"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "rejected_findings_log": {
+      "type": "array",
+      "description": "Audit trail of candidate items discarded due to insufficient evidence, unverified files, or internal non-functional refactorings.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "candidate_target": { "type": "string" },
+          "rejection_reason": {
+            "type": "string",
+            "enum": [
+              "file_or_symbol_not_found",
+              "unproven_behavior_comments_only",
+              "no_genuine_contradiction",
+              "internal_refactoring_no_public_impact",
+              "unsupported_semantic_association"
+            ]
+          },
+          "explanation": { "type": "string" }
+        },
+        "required": ["candidate_target", "rejection_reason", "explanation"],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": ["audit_metadata", "findings", "rejected_findings_log"],
+  "additionalProperties": false
+}

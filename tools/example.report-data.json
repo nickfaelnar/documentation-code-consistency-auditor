@@ -1,0 +1,742 @@
+{
+  "meta": {
+    "title": "Documentation audit: BookTracker v1.0 to v2.0 (re-run)",
+    "output": "doc-audit-report-v1.0-v2.0-r2.html",
+    "outDir": "C:/Users/Nick.Faelnar.TYLER/Documents/Personal/UP/CS 260/Project/booktracker-projects",
+    "baselineAt": "2026-12-08T16:35:06Z",
+    "repos": {
+      "code": {
+        "path": "C:/Users/Nick.Faelnar.TYLER/Documents/Personal/UP/CS 260/Project/booktracker-projects/booktracker-app",
+        "ref": "v2.0",
+        "short": "c91573c"
+      },
+      "docs": {
+        "path": "C:/Users/Nick.Faelnar.TYLER/Documents/Personal/UP/CS 260/Project/booktracker-projects/booktracker-docs",
+        "ref": "v2.0",
+        "short": "1cd5ee7"
+      }
+    },
+    "h1": "Eight places where the BookTracker v2.0 guide and app disagree",
+    "lede": "Fix DOC-001 first: the guide says Export CSV saves all books, but v2.0 silently stops at 500, and export is the only way to keep data. Next are the Delete button that no longer exists (DOC-002) and the lending page's stale 14-day default (DOC-003).",
+    "facts": [
+      [
+        "Commits compared",
+        "12 (7 code, 5 docs)"
+      ],
+      [
+        "Files changed",
+        "14 (7 code, 7 docs)"
+      ]
+    ],
+    "note": "User-specified range <code>v1.0..v2.0</code>, re-run from scratch on 2026-12-09 against ISO/IEC/IEEE 26514:2022 Clause 7. Static analysis; the app was not run.",
+    "scopeTable": [
+      [
+        "Previous release (A)",
+        "<code>v1.0</code>, <code>ce7ab35fa596d2d8db226734f69901ff57d0e567</code>, 2026-12-09",
+        "<code>v1.0</code>, <code>1c589adba6a91d06fa325beff0e66306d130ec33</code>, 2026-12-09. Matched by the same tag name."
+      ],
+      [
+        "Current release (B)",
+        "<code>v2.0</code>, <code>c91573cdcd6b797fad0376e69e31c4fe5172f68b</code>, 2026-12-09",
+        "<code>v2.0</code>, <code>1cd5ee7a7782dea9881f191df6b1efeb4738076d</code>, 2026-12-09. Matched by the same tag name."
+      ]
+    ],
+    "scopeBullets": [
+      "<strong>Override:</strong> the user supplied <code>v1.0..v2.0</code>. HEAD equals v2.0 in both repositories, so no commits fall outside the range.",
+      "<strong>SHAs replaced:</strong> the repositories were rebuilt again and their behavior differs from the last run (ratings now have a dropdown, Dark Mode and Compact View now work). Every file, line number and SHA here was read from the current tags.",
+      "<strong>Docs at A:</strong> every doc line changed in the range was compared with the v1.0 code. Each old line matched v1.0 behavior, so the stale statements are change-induced. Doc lines unchanged in the range were not re-checked against v1.0.",
+      "<strong>Static only:</strong> behavior comes from reading source and Thymeleaf templates at the tags. The app was not started and the guide pages were not rendered."
+    ],
+    "summaryNote": "All are change-induced.",
+    "rangeCaption": "Range statistics, v1.0 to v2.0",
+    "rangeStats": [
+      [
+        "Commits (total / non-merge / merge)",
+        "7 / 7 / 0",
+        "5 / 5 / 0"
+      ],
+      [
+        "Files by status",
+        "6 modified, 1 added",
+        "6 modified, 1 added"
+      ],
+      [
+        "Lines added / removed",
+        "121 / 42",
+        "34 / 16"
+      ],
+      [
+        "Files by area",
+        "src/main/java 5, src/main/resources 2",
+        "root HTML pages 5, assets 2"
+      ],
+      [
+        "Distinct authors",
+        "1",
+        "1"
+      ],
+      [
+        "Large or squash commits",
+        "None. Four commits touch 4 files (<code>58134a5</code>, <code>5c22605</code>, <code>539ed90</code>, <code>cdd535f</code>).",
+        "None. Largest touches 3 files (<code>1cd5ee7</code>)."
+      ],
+      [
+        "Triage (commits)",
+        "6 potentially user-facing, 1 apparently internal, 0 unclear",
+        "5 documentation commits"
+      ],
+      [
+        "Findings by causality",
+        "8 change-induced, 0 pre-existing, 0 unattributed, 0 unverified"
+      ]
+    ],
+    "inventory": {
+      "caption": "Code commits, v1.0..v2.0",
+      "head": [
+        "Commit",
+        "Label",
+        "User-facing effect",
+        "Docs result"
+      ],
+      "rows": [
+        [
+          "<code>58134a5</code> Archive instead of delete",
+          "Potentially user-facing",
+          "Delete button replaced by archive icon; Archived page",
+          "Stale: DOC-002"
+        ],
+        [
+          "<code>78cf76f</code> Default 14 to 21 days",
+          "Potentially user-facing",
+          "New default; field renamed Borrowing Window",
+          "Partly stale: DOC-003"
+        ],
+        [
+          "<code>5c22605</code> Ratings and 500-book export cap",
+          "Potentially user-facing",
+          "Rating dropdown and column; export limit",
+          "DOC-001, DOC-006"
+        ],
+        [
+          "<code>539ed90</code> Genre filter and tag: search",
+          "Potentially user-facing",
+          "Dropdown, tag: prefix",
+          "Documented in jargon: DOC-004"
+        ],
+        [
+          "<code>cdd535f</code> Dark mode and compact view",
+          "Potentially user-facing",
+          "Two working settings",
+          "Accurate but wordy: DOC-007"
+        ],
+        [
+          "<code>6aca681</code> Icon buttons and status dots",
+          "Potentially user-facing",
+          "Text buttons and labels replaced",
+          "DOC-005"
+        ],
+        [
+          "<code>c91573c</code> Extract BookValidationHelper",
+          "Apparently internal",
+          "None found",
+          "No update required"
+        ]
+      ],
+      "after": "<p>Docs commits: <code>418ee26</code> (getting-started), <code>c8dd7c5</code> (managing-books), <code>5afe19e</code> (lending-and-search), <code>8d1a1f9</code> (settings), <code>1cd5ee7</code> (index, script, workflow diagram).</p>"
+    },
+    "lowGaps": [
+      "<strong>Borrower and due date are no longer shown on screen:</strong> v1.0 showed \"Checked Out to NAME (Due DATE)\"; the v2.0 status column is only a colored dot (<code>templates/index.html:82-85</code>). The guide does not say where a due date can now be seen (only in the CSV export). This may be an app regression rather than a doc gap.",
+      "<strong>Genre dropdown resets after a search:</strong> the options have no selected state (<code>index.html:49-54</code>), so the chosen genre is not shown again.",
+      "<strong>Prerequisites:</strong> still no mention that Java 21 and Gradle must be installed."
+    ],
+    "noUpdate": [
+      "<strong>Commit <code>c91573c</code> (refactor):</strong> <code>BookValidationHelper.sanitizeSearchInput</code> (<code>BookValidationHelper.java:6-8</code>) trims and lower-cases exactly as the removed <code>normalizeQuery</code> did at v1.0, and <code>seedInitialData</code> was only renamed to <code>loadDefaultCatalog</code> (<code>BookService.java:23</code>). No user-visible change.",
+      "<strong>Borrowing Window in settings:</strong> <code>settings.html:24</code> and <code>getting-started.html:28</code> match <code>LibrarySettings.java:5</code> and <code>templates/settings.html:22</code>.",
+      "<strong>Export columns:</strong> <code>lending-and-search.html:28</code> lists ID, Title, Author, ISBN, Rating, Status, Borrower, DueDate, which matches <code>BookService.java:84</code> (only \"all books\" is wrong, see DOC-001).",
+      "<strong>Dark Mode and Compact View values:</strong> the colors and padding in <code>settings.html:25-26</code> match <code>templates/index.html:18-22</code>.",
+      "<strong>Memory-only data and sample books:</strong> <code>getting-started.html:24</code> still matches <code>BookService.java:15-27</code>.",
+      "<strong>Start command and URL:</strong> <code>getting-started.html:22</code> is unchanged and still correct.",
+      "<strong>Workflow diagram text:</strong> <code>assets/workflow.svg</code> (Add Book, Lend / Track, Archive / Export) matches the v2.0 workflow."
+    ],
+    "gaps": [
+      "Is \"no way to restore an archived book\" intended? DOC-002 documents it as the current behavior.",
+      "Should the app show status in text, not only color, and label its icon buttons? DOC-005 can only describe the current screen.",
+      "\"Open in Excel or Google Sheets\" was not tested.",
+      "No runtime run, no rendering, and no keyboard or screen-reader test of the guide or the app."
+    ]
+  },
+  "findings": [
+    {
+      "id": "DOC-001",
+      "sev": "High",
+      "short": "Export says \"all books\" but silently stops at 500",
+      "title": "CSV export is described as \"all books\" but the app exports only the first 500",
+      "commit": "Code <code>5c22605</code>; docs <code>5afe19e</code> added the Rating column to the text but kept \"all books\"",
+      "change": "<code>BookService.java:85</code> adds <code>.limit(500)</code> to the exported catalog.",
+      "behav": "Export writes only the first 500 books of the catalog (archived books included) and gives no warning.",
+      "doc": "<code>lending-and-search.html</code>, Exporting to CSV, line 28; <code>getting-started.html</code> line 24",
+      "outcome": "Inconsistent",
+      "cause": "Change-induced",
+      "docs": [
+        [
+          "lending-and-search.html",
+          27,
+          28
+        ],
+        [
+          "getting-started.html",
+          24,
+          24
+        ]
+      ],
+      "code": [
+        [
+          "src/main/java/com/booktracker/service/BookService.java",
+          83,
+          96
+        ]
+      ],
+      "cmp": "The guide says export covers \"all books\" and tells users to export as their only way to save data. The code exports at most 500 books and does not warn. A user with more than 500 books gets a truncated \"backup\". The column list was updated for Rating and now matches line 84, so only the \"all books\" claim is wrong. Docs at v1.0 matched the code.",
+      "tags": [
+        [
+          "7.2",
+          "\"Exports all books\" is no longer true at v2.0."
+        ]
+      ],
+      "usab": "High. Export is the only way to keep data (memory-only storage), so a silent cut-off can lose books.",
+      "fix": [
+        {
+          "file": "lending-and-search.html",
+          "line": 28,
+          "replace": [
+            [
+              "This exports all books in your library to a file named",
+              "This exports the first 500 books in your library, including archived books, to a file named"
+            ],
+            [
+              ") that you can open in Excel or Google Sheets.",
+              "). Any books beyond the first 500 are left out without a warning. You can open the file in Excel or Google Sheets."
+            ]
+          ]
+        },
+        {
+          "file": "getting-started.html",
+          "line": 24,
+          "replace": [
+            [
+              "to save a copy of your catalog before stopping the app",
+              "to save a copy of your catalog (up to 500 books; see <a href=\"lending-and-search.html\">Lending &amp; Search</a>) before stopping the app"
+            ]
+          ]
+        }
+      ],
+      "verify": "Static reading only. \"Open in Excel or Google Sheets\" was not tested and is kept as written."
+    },
+    {
+      "id": "DOC-002",
+      "sev": "Medium",
+      "short": "Guide describes a Delete button that v2.0 replaced with Archive",
+      "title": "Delete workflow documented, but v2.0 only archives books",
+      "commit": "Code <code>58134a5</code>; docs not updated (<code>managing-books.html:22</code>, <code>index.html:26</code> unchanged)",
+      "change": "<code>BookController.java:41-45</code> replaces the delete endpoint with <code>/books/{id}/archive</code>; <code>BookService.java:63-65</code> sets a flag.",
+      "behav": "There is no Delete button. The box icon archives a book, the Archived link shows archived books, and nothing restores them.",
+      "doc": "<code>managing-books.html</code>, Removing a Book, lines 21-22; <code>index.html</code> line 26",
+      "outcome": "Inconsistent",
+      "cause": "Change-induced",
+      "docs": [
+        [
+          "managing-books.html",
+          21,
+          24
+        ],
+        [
+          "index.html",
+          26,
+          26
+        ]
+      ],
+      "code": [
+        [
+          "src/main/java/com/booktracker/controller/BookController.java",
+          41,
+          45
+        ],
+        [
+          "src/main/java/com/booktracker/service/BookService.java",
+          63,
+          65
+        ],
+        [
+          "src/main/resources/templates/index.html",
+          28,
+          33
+        ],
+        [
+          "src/main/resources/templates/index.html",
+          94,
+          96
+        ]
+      ],
+      "cmp": "The guide tells users to click a red Delete button to permanently remove a book that \"cannot be recovered\". At v2.0 no such button exists. The archive icon hides the book from the main list but keeps it, and it is shown on the Archived page. <code>managing-books.html:24</code> already describes icon buttons only, so the page also contradicts itself.",
+      "tags": [
+        [
+          "7.2",
+          "The Delete button, red styling and \"permanently remove\" no longer describe the product."
+        ],
+        [
+          "7.3",
+          "managing-books.html:22 refers to a Delete button while :24 on the same page says rows have icon buttons only."
+        ]
+      ],
+      "usab": "Medium. A user cannot find the documented button, and the Archived page and the missing restore control are not explained anywhere.",
+      "fix": [
+        {
+          "file": "managing-books.html",
+          "from": 21,
+          "to": 22,
+          "new": [
+            "    <h2>Archiving a Book</h2>",
+            "    <p>BookTracker does not delete books. To take a book out of the main list, click the box icon (&#128230;) in its row. The book is archived at once, without a confirmation prompt (this also works for checked-out books). Click <strong>Archived</strong> in the top navigation bar to see archived books. This version has no control to restore an archived book, and archived books are still included in the CSV export.</p>"
+          ]
+        },
+        {
+          "file": "index.html",
+          "line": 26,
+          "replace": [
+            [
+              "Remove books from your library.",
+              "Archive books you no longer want in your main list."
+            ]
+          ]
+        }
+      ],
+      "verify": "Not run. \"Without a confirmation prompt\" follows from the plain form submit at <code>index.html:94-96</code>."
+    },
+    {
+      "id": "DOC-003",
+      "sev": "Medium",
+      "short": "Lending page still says Loan Duration and 14 days",
+      "title": "Lending page still says \"Loan Duration\", 14 days; app says \"Borrowing Window\", 21 days",
+      "commit": "Code <code>78cf76f</code>; docs <code>418ee26</code> and <code>8d1a1f9</code> updated getting-started and settings, not lending-and-search",
+      "change": "<code>LibrarySettings.java:5</code> default 14 to 21; <code>settings.html:22</code> label renamed.",
+      "behav": "The setting is labelled \"Borrowing Window (days)\" and defaults to 21 days.",
+      "doc": "<code>lending-and-search.html</code> line 22; <code>index.html</code> line 28",
+      "outcome": "Inconsistent",
+      "cause": "Change-induced",
+      "docs": [
+        [
+          "lending-and-search.html",
+          22,
+          22
+        ],
+        [
+          "index.html",
+          28,
+          28
+        ],
+        [
+          "getting-started.html",
+          28,
+          28
+        ],
+        [
+          "settings.html",
+          24,
+          24
+        ]
+      ],
+      "code": [
+        [
+          "src/main/java/com/booktracker/model/LibrarySettings.java",
+          3,
+          7
+        ],
+        [
+          "src/main/resources/templates/settings.html",
+          22,
+          23
+        ]
+      ],
+      "cmp": "The lending page says 14 days by default and names the field \"Loan Duration\". The app uses 21 days and \"Borrowing Window\", and <code>getting-started.html:28</code> and <code>settings.html:24</code> already use the new name and value. The guide therefore contradicts itself. The same sentence also names \"Lend\" and \"Return\" buttons that are now icons. <code>index.html:28</code> still says \"default loan duration\". Docs at v1.0 matched the code.",
+      "tags": [
+        [
+          "7.2",
+          "The 14-day default and the \"Loan Duration\" label are wrong at v2.0."
+        ],
+        [
+          "7.3",
+          "lending-and-search.html says \"Loan Duration, 14 days\" while settings.html and getting-started.html use \"Borrowing Window\" and 21 days."
+        ]
+      ],
+      "usab": "Medium. A reader of the lending page expects books back after 14 days when the due date is 21 days out.",
+      "fix": [
+        {
+          "file": "lending-and-search.html",
+          "line": 22,
+          "replace": [
+            [
+              "click <strong>Lend</strong>",
+              "click the lend icon (&#8644;)"
+            ],
+            [
+              "<strong>Loan Duration</strong> (14 days by default",
+              "<strong>Borrowing Window</strong> (21 days by default"
+            ],
+            [
+              "click <strong>Return</strong>",
+              "click the return icon (&#8617;)"
+            ]
+          ]
+        },
+        {
+          "file": "index.html",
+          "line": 28,
+          "replace": [
+            [
+              "default loan duration",
+              "default borrowing window"
+            ]
+          ]
+        }
+      ],
+      "verify": "None. The lending-and-search.html diff also fixes the button names covered by DOC-005."
+    },
+    {
+      "id": "DOC-004",
+      "sev": "Medium",
+      "short": "Search help is jargon and omits how to use tag:",
+      "title": "Search section is developer jargon and internals, with no usable instructions",
+      "commit": "Code <code>539ed90</code>; docs <code>5afe19e</code> rewrote the section",
+      "change": "<code>BookService.java:29-44</code> adds the genre filter, the <code>tag:</code> prefix and the archived filter.",
+      "behav": "Plain contiguous, case-insensitive text match on title or author. <code>tag:</code> text matches genre only. The dropdown filters by genre. The main-page search never includes archived books.",
+      "doc": "<code>lending-and-search.html</code>, Searching Your Library, lines 24-26",
+      "outcome": "Inconsistent",
+      "cause": "Change-induced",
+      "docs": [
+        [
+          "lending-and-search.html",
+          23,
+          26
+        ]
+      ],
+      "code": [
+        [
+          "src/main/java/com/booktracker/service/BookService.java",
+          29,
+          44
+        ],
+        [
+          "src/main/resources/templates/index.html",
+          36,
+          44
+        ],
+        [
+          "src/main/resources/templates/index.html",
+          46,
+          57
+        ]
+      ],
+      "cmp": "Line 24 says \"lexical token prefixing and boolean predicate filtering across indexed catalog entities\", which is jargon for a plain substring match and a <code>tag:</code> prefix (there is no index). Lines 25-26 explain streams, UTF-8, \"O(n)\" latency and \"string allocations\", which no user task needs. The practical points from the v1.0 text are gone: what to type, case-insensitivity, that ISBNs are not searched, how to show everything again. No example of <code>tag:</code> is given, the dropdown values are not listed, and nothing says new books always get genre General because the Add form (lines 36-44) has no genre field.",
+      "tags": [
+        [
+          "7.4",
+          "The wording is jargon and does not tell a user how to type a query or use the dropdown."
+        ],
+        [
+          "7.5",
+          "Lines 25-26 take two paragraphs to restate what a substring search does, which is longer than the task needs."
+        ],
+        [
+          "7.6",
+          "Internal stream processing and performance detail has no user task attached."
+        ]
+      ],
+      "usab": "Medium. A reader cannot work out the <code>tag:</code> syntax, and may expect boolean searches that do not exist.",
+      "fix": [
+        {
+          "file": "lending-and-search.html",
+          "from": 24,
+          "to": 26,
+          "new": [
+            "    <p>Type part of a title or author name into the search bar and click <strong>Search</strong>. Matching ignores upper and lower case and matches the exact text you enter. ISBNs are not searched.</p>",
+            "    <p>To search by genre, start the search with <code>tag:</code> followed by part of a genre name (for example <code>tag:tech</code>), or choose <strong>Technology</strong>, <strong>Fiction</strong> or <strong>General</strong> from the dropdown next to the search bar. A search that starts with <code>tag:</code> matches genres only, not titles or authors. The dropdown and the search text can be used together. New books are always added with the genre <strong>General</strong>, because the Add a Book form has no genre field.</p>",
+            "    <p>Search does not include archived books; they are listed on the <strong>Archived</strong> page. To list all books again, clear the search bar, choose <strong>All Genres</strong> and click <strong>Search</strong>.</p>"
+          ]
+        }
+      ],
+      "verify": "Static reading only. The dropdown values come from <code>index.html:51-53</code>."
+    },
+    {
+      "id": "DOC-005",
+      "sev": "Medium",
+      "short": "Status by color alone; icon buttons have no text names",
+      "title": "Guide relies on color dots and unlabelled icons that give no text alternative",
+      "commit": "Code <code>6aca681</code>; docs <code>418ee26</code> and <code>c8dd7c5</code> wrote the text; <code>lending-and-search.html:22</code> unchanged",
+      "change": "<code>index.html:83-84</code> replaces the status text with two colored dots; <code>:89,92,95</code> replace text buttons with icons.",
+      "behav": "Status is shown only by a green or red dot, and Lend, Return and Archive are icon-only buttons. No template has an <code>aria-label</code>, <code>title</code> or <code>alt</code>.",
+      "doc": "<code>getting-started.html</code> line 28; <code>managing-books.html</code> line 24; <code>lending-and-search.html</code> line 22",
+      "outcome": "Inconsistent",
+      "cause": "Change-induced",
+      "docs": [
+        [
+          "getting-started.html",
+          28,
+          28
+        ],
+        [
+          "managing-books.html",
+          24,
+          24
+        ],
+        [
+          "lending-and-search.html",
+          22,
+          22
+        ]
+      ],
+      "code": [
+        [
+          "src/main/resources/templates/index.html",
+          82,
+          97
+        ]
+      ],
+      "extraCode": {
+        "label": "Matches for \"aria-\", \"title=\" or \"alt=\" in the v2.0 templates, excluding the page <code>&lt;title&gt;</code> (<code>git grep -n -i -E</code>)",
+        "flags": "-n -i -E",
+        "pattern": "aria-|title=|alt=",
+        "paths": "src/main/resources/templates",
+        "exclude": "<title"
+      },
+      "cmp": "The guide tells users to look for a \"green dot\" or \"red dot\", which people who cannot tell the colors apart or who use a screen reader cannot read, and it does not say that no text status exists. \"The arrow icon to lend or return\" names one icon for two actions that use two different arrows, and \"the box icon to manage the item\" does not say it archives the book. <code>lending-and-search.html:22</code> still tells users to click buttons labelled \"Lend\" and \"Return\", which no longer exist. The text status and the borrower name and due date that v1.0 showed are gone from the screen.",
+      "tags": [
+        [
+          "7.7",
+          "Status is documented as a color alone, and the controls it points to have no text name."
+        ],
+        [
+          "7.4",
+          "One \"arrow icon\" for two actions and \"manage the item\" for archiving leave the reader guessing which control does what."
+        ],
+        [
+          "7.3",
+          "managing-books.html talks about icons while lending-and-search.html names text buttons for the same controls."
+        ]
+      ],
+      "usab": "Medium. Some users cannot read the status at all, and others must guess which icon does what.",
+      "fix": [
+        {
+          "file": "getting-started.html",
+          "line": 28,
+          "replace": [
+            [
+              "Each row displays a green dot when available or a red dot when checked out.",
+              "Each row shows a status dot: green when the book is available and red when it is checked out. The dot is the only status indicator, so status is shown by color alone, and the screen does not show the borrower or the due date."
+            ]
+          ]
+        },
+        {
+          "file": "managing-books.html",
+          "from": 24,
+          "to": 24,
+          "new": [
+            "    <p>Each book row uses icon buttons, which have no text labels. Available books show a box for the borrower's name next to the lend icon (&#8644;); checked-out books show the return icon (&#8617;) instead. Every row also has the archive icon (&#128230;).</p>"
+          ]
+        }
+      ],
+      "verify": "The real remedy is in the app (text status, <code>aria-label</code> or <code>title</code> on the buttons); these doc edits only describe the current screen accurately. The button wording in <code>lending-and-search.html:22</code> is fixed in the DOC-003 diff. Not tested with a screen reader."
+    },
+    {
+      "id": "DOC-006",
+      "sev": "Low",
+      "short": "Rating help says \"standard format\" and omits the 3-star default",
+      "title": "Rating help is vague and omits the default of 3",
+      "commit": "Code <code>5c22605</code>; docs <code>c8dd7c5</code> wrote the text",
+      "change": "<code>Book.java:14,55</code> sets rating 3 by default and limits it to 1-5; <code>index.html:75-81</code> adds a dropdown.",
+      "behav": "Each row has a Rating dropdown of \"1 / 5\" to \"5 / 5\" that saves when changed. Every new book starts at 3 / 5.",
+      "doc": "<code>managing-books.html</code>, Book Ratings, line 26",
+      "outcome": "Unclear",
+      "cause": "Change-induced",
+      "docs": [
+        [
+          "managing-books.html",
+          25,
+          26
+        ]
+      ],
+      "code": [
+        [
+          "src/main/java/com/booktracker/model/Book.java",
+          14,
+          14
+        ],
+        [
+          "src/main/java/com/booktracker/model/Book.java",
+          54,
+          55
+        ],
+        [
+          "src/main/resources/templates/index.html",
+          75,
+          81
+        ]
+      ],
+      "cmp": "The guide says users can assign a rating \"in standard format\". It does not say where the control is, what the values are (1 to 5), that choosing one saves it at once, or that every book already starts at 3 / 5, which a reader could take for a real rating.",
+      "tags": [
+        [
+          "7.4",
+          "\"Ratings use standard format\" does not tell the reader the scale, the control or the default."
+        ]
+      ],
+      "usab": "Low. The dropdown is easy to find, but the default of 3 can be mistaken for a rating the user set.",
+      "fix": [
+        {
+          "file": "managing-books.html",
+          "from": 26,
+          "to": 26,
+          "new": [
+            "    <p>Each book row has a <strong>Rating</strong> dropdown with the choices <code>1 / 5</code> to <code>5 / 5</code>. Choosing a value saves it at once. New books start at <code>3 / 5</code>. Ratings are included in the CSV export.</p>"
+          ]
+        }
+      ],
+      "verify": "The dropdown saves through an inline script (<code>onchange</code>) and has no Save button, so it needs JavaScript. Not run."
+    },
+    {
+      "id": "DOC-007",
+      "sev": "Low",
+      "short": "Dark Mode and Compact View text is padded with CSS internals",
+      "title": "Dark Mode and Compact View entries are wordy and list CSS values users do not need",
+      "commit": "Code <code>cdd535f</code>; docs <code>8d1a1f9</code> wrote the text",
+      "change": "<code>index.html:18-22,25,71</code> and <code>settings.html:11-12,15</code> apply the settings with CSS.",
+      "behav": "Dark Mode turns both pages dark; Compact View tightens the library table rows. The CSS values in the guide match the code.",
+      "doc": "<code>settings.html</code>, lines 25-26",
+      "outcome": "Unclear",
+      "cause": "Change-induced",
+      "docs": [
+        [
+          "settings.html",
+          25,
+          26
+        ]
+      ],
+      "code": [
+        [
+          "src/main/resources/templates/index.html",
+          18,
+          22
+        ],
+        [
+          "src/main/resources/templates/index.html",
+          25,
+          25
+        ],
+        [
+          "src/main/resources/templates/index.html",
+          71,
+          71
+        ]
+      ],
+      "extraCode": {
+        "label": "Every use of <code>var(--bg-primary)</code>, <code>var(--surface-elevated)</code> or <code>var(--text-muted)</code> at v2.0 (<code>git grep -n -E</code>)",
+        "flags": "-n -E",
+        "pattern": "var\\(--(bg-primary|surface-elevated|text-muted)\\)",
+        "paths": "src"
+      },
+      "cmp": "Both entries restate \"enable the option in the settings configuration panel\" and then list CSS variable names, hex colors and padding values. They are accurate except that <code>--text-muted</code> is defined but no rule uses it, so it does not change \"all rendered DOM nodes\". A user choosing a setting needs one sentence on what it does and that <strong>Save Settings</strong> applies it.",
+      "tags": [
+        [
+          "7.5",
+          "Each entry takes a long sentence to say what one checkbox does."
+        ],
+        [
+          "7.6",
+          "CSS custom properties, hex colors and padding values are implementation detail with no use for someone choosing a setting."
+        ]
+      ],
+      "usab": "Low. The text is correct and the options are obvious on the settings page, but the entries bury the one useful fact.",
+      "fix": [
+        {
+          "file": "settings.html",
+          "from": 25,
+          "to": 26,
+          "new": [
+            "        <li><strong>Dark Mode:</strong> Switches the library and settings pages to a dark color scheme.</li>",
+            "        <li><strong>Compact View:</strong> Reduces the spacing between table rows on the library page.</li>",
+            "        <li>Click <strong>Save Settings</strong> after changing either option.</li>"
+          ]
+        }
+      ],
+      "verify": "Static reading only. Both options are in memory and reset when the application restarts, as <code>getting-started.html:24</code> already says."
+    },
+    {
+      "id": "DOC-008",
+      "sev": "Low",
+      "short": "Overview menu is not keyboard-reachable; diagram has no alt",
+      "title": "Overview page navigation is built from clickable divs and the diagram has no alt text",
+      "commit": "Docs <code>1cd5ee7</code> (no code change involved)",
+      "change": "Gap: docs-only change, no code involved.",
+      "behav": "Gap: not applicable; this is an accessibility and consistency problem inside the documentation set.",
+      "doc": "<code>index.html</code> lines 11-18 and 31",
+      "outcome": "Inconsistent (docs vs docs)",
+      "cause": "Change-induced",
+      "docs": [
+        [
+          "index.html",
+          11,
+          18
+        ],
+        [
+          "index.html",
+          31,
+          31
+        ],
+        [
+          "getting-started.html",
+          11,
+          16
+        ]
+      ],
+      "code": [],
+      "cmp": "On index.html the five sidebar entries are <code>&lt;div onclick=...&gt;</code> elements and the toggle is a div. Divs cannot receive keyboard focus and are not announced as links, so keyboard and screen-reader users cannot use this menu. The other four pages keep a real <code>&lt;nav&gt;</code> with <code>&lt;a&gt;</code> links (getting-started.html lines 11-16 shown), so the sidebar is also built differently on one page. The workflow image has no <code>alt</code> attribute.",
+      "tags": [
+        [
+          "7.7",
+          "Navigation on the main page is not operable by keyboard and the diagram has no text alternative."
+        ],
+        [
+          "7.3",
+          "The sidebar is built differently on index.html than on the other four pages."
+        ]
+      ],
+      "usab": "Low. The Quick Navigation list on the same page has real links, so there is a workaround.",
+      "fix": [
+        {
+          "file": "index.html",
+          "from": 11,
+          "to": 18,
+          "new": [
+            "    <button type=\"button\" class=\"nav-group-toggle\" onclick=\"toggleNav()\">Menu Sections &#9662;</button>",
+            "    <nav id=\"nav-links\" aria-label=\"Guide sections\">",
+            "        <a href=\"index.html\">Overview</a>",
+            "        <a href=\"getting-started.html\">Getting Started</a>",
+            "        <a href=\"managing-books.html\">Managing Books</a>",
+            "        <a href=\"lending-and-search.html\">Lending &amp; Search</a>",
+            "        <a href=\"settings.html\">Settings</a>",
+            "    </nav>"
+          ]
+        },
+        {
+          "file": "index.html",
+          "line": 31,
+          "replace": [
+            [
+              "<img src=\"assets/workflow.svg\" ",
+              "<img src=\"assets/workflow.svg\" alt=\"Workflow: 1. Add Book, 2. Lend / Track, 3. Archive / Export\" "
+            ]
+          ]
+        }
+      ],
+      "verify": "Not tested with a keyboard or screen reader; this follows from the markup. The pre-edit toggle styles were inline, so the button may need a style to match."
+    }
+  ]
+}
